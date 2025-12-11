@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Translator AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 AI Health Translator</h1>
+        
+        <div class="language-select">
+            <label for="source-lang">Patient Language:</label>
+            <select id="source-lang">
+                <option value="en" selected>English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                </select>
+            <label for="target-lang">Provider Language:</label>
+            <select id="target-lang">
+                <option value="es">Spanish</option>
+                <option value="en" selected>English</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                </select>
+        </div>
+
+        <div class="recording-area">
+            <button id="record-button" class="btn primary">
+                <span id="record-text">Start Recording</span>
+            </button>
+            <div id="status-message" class="status-pending">Ready to translate.</div>
+        </div>
+
+        <div class="transcript-display">
+            <h2>Original Transcript (<span id="original-lang-label">EN</span>)</h2>
+            <div id="original-transcript" class="transcript-box">
+                <p>Speak to begin transcription...</p>
+            </div>
+        </div>
+
+        <div class="transcript-display">
+            <h2>Translated Result (<span id="translated-lang-label">ES</span>)</h2>
+            <div id="translated-transcript" class="transcript-box translated-box">
+                <p id="translated-text-content">The translated text will appear here.</p>
+                <button id="speak-button" class="btn secondary" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M11.534 12.846a.75.75 0 0 0-1.06-1.06l1.772-1.772a1.5 1.5 0 0 0 0-2.12L9.623 5.303a.75.75 0 0 0 1.06-1.06l1.772 1.772a3 3 0 0 1 0 4.242L11.534 12.846z"/>
+                      <path d="M8.75 4.5a.75.75 0 0 0-1.5 0v7a.75.75 0 0 0 1.5 0v-7zM5 8.75a.75.75 0 0 1 1.5 0v.5a.75.75 0 0 1-1.5 0v-.5zM5 6.75a.75.75 0 0 1 1.5 0v.5a.75.75 0 0 1-1.5 0v-.5zM5 4.75a.75.75 0 0 1 1.5 0v.5a.75.75 0 0 1-1.5 0v-.5z"/>
+                    </svg>
+                    Speak
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
