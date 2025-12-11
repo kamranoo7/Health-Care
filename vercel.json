@@ -1,0 +1,28 @@
+{
+    "version": 2,
+    "builds": [
+      {
+        "src": "app.py",
+        "use": "@vercel/python"
+      },
+      {
+        "src": "static/js/app.js",
+        "use": "@vercel/static"
+      },
+      {
+        "src": "static/style.css",
+        "use": "@vercel/static"
+      },
+      {
+        "src": "templates/index.html",
+        "use": "@vercel/static"
+      }
+    ],
+    "routes": [
+      {
+        "src": "/(.*)",
+        "dest": "/app.py"
+      }
+    ]
+  }
+  
